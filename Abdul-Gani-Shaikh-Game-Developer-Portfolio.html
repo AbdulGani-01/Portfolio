@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdul Gani Shaikh | Unity Game Developer</title>
+<meta name="description" content="Abdul Gani Shaikh, Unity / C# game developer from Mumbai. 2D and 3D games published on itch.io. Open to game developer internships.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+  :root{
+    --bg:#0a0c11; --bg2:#10141c; --card:#141925; --line:#232b3b;
+    --text:#e6eaf2; --muted:#8a94a8; --accent:#7CFF6B; --accent2:#46d9ff; --warn:#ffcc4d;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Space Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .mono{font-family:'JetBrains Mono',monospace}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  section{padding:96px 0;border-top:1px solid var(--line)}
+  .label{font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:12px}
+  h2{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;margin-bottom:16px}
+  .sub{color:var(--muted);max-width:640px}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,12,17,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:'Press Start 2P',monospace;font-size:.75rem;color:var(--accent)}
+  .links{display:flex;gap:28px;font-size:.95rem}
+  .links a{color:var(--muted);transition:color .2s}
+  .links a:hover{color:var(--text)}
+  .burger{display:none;background:none;border:1px solid var(--line);color:var(--text);padding:6px 10px;border-radius:8px;cursor:pointer;font-size:1rem}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;align-items:center;padding-top:64px;position:relative;border-top:none;overflow:hidden}
+  .grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;opacity:.35;mask-image:radial-gradient(ellipse at 30% 40%,#000 20%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 30% 40%,#000 20%,transparent 70%);animation:gridmove 4s linear infinite}
+  @keyframes gridmove{to{background-position:0 48px,0 48px}}
+  #gameBg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.8;z-index:0}
+  .vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(10,12,17,.82) 0%,rgba(10,12,17,.45) 50%,rgba(10,12,17,.1) 100%),linear-gradient(180deg,rgba(10,12,17,.6) 0%,transparent 25%)}
+  .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg2);padding:6px 14px;border-radius:999px;font-size:.85rem;color:var(--muted);margin-bottom:24px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:pulse 1.6s infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  .hero h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;margin-bottom:20px}
+  .hero h1 span{color:var(--accent)}
+  .hero p.lead{font-size:1.15rem;color:var(--muted);max-width:560px;margin-bottom:32px}
+  .btns{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:10px;font-weight:600;font-size:.95rem;transition:transform .15s,box-shadow .2s,background .2s}
+  .btn-primary{background:var(--accent);color:#08110a}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(124,255,107,.3)}
+  .btn-ghost{border:1px solid var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--accent2);color:var(--accent2)}
+
+  .terminal{background:rgba(16,20,28,.92);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+  .term-bar{display:flex;gap:6px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .term-bar i{width:11px;height:11px;border-radius:50%;background:#2c3446}
+  .term-bar i:first-child{background:#ff5f57}.term-bar i:nth-child(2){background:#febc2e}.term-bar i:nth-child(3){background:#28c840}
+  .term-body{padding:20px;font-family:'JetBrains Mono',monospace;font-size:.85rem;line-height:1.8}
+  .k{color:#c792ea}.t{color:var(--accent2)}.s{color:var(--accent)}.c{color:#5c6780}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+  .stat{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .stat b{display:block;font-family:'Press Start 2P',monospace;font-size:1.1rem;color:var(--accent);margin-bottom:10px}
+  .stat span{color:var(--muted);font-size:.85rem}
+
+  /* PROJECTS */
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin:32px 0}
+  .filter{background:var(--bg2);border:1px solid var(--line);color:var(--muted);padding:8px 16px;border-radius:999px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:.8rem;transition:all .2s}
+  .filter.active,.filter:hover{border-color:var(--accent);color:var(--accent)}
+  .projects{display:grid;gap:28px}
+  .project{display:grid;grid-template-columns:1.1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:border-color .25s,transform .25s}
+  .project:hover{border-color:#34405a;transform:translateY(-3px)}
+  .project.hide{display:none}
+  .media{background:#06080c;display:flex;flex-direction:column}
+  .cover{width:100%;aspect-ratio:16/10;object-fit:cover;cursor:zoom-in;display:block}
+  .thumbs{display:flex;gap:8px;padding:10px}
+  .thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;opacity:.75;transition:opacity .2s}
+  .thumbs img:hover{opacity:1}
+  .info{padding:28px;display:flex;flex-direction:column}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .tag{font-family:'JetBrains Mono',monospace;font-size:.72rem;padding:4px 10px;border-radius:6px;background:#1b2231;color:var(--accent2)}
+  .tag.status{color:var(--accent)}
+  .tag.wip{color:var(--warn)}
+  .info h3{font-size:1.5rem;margin-bottom:8px}
+  .info p{color:var(--muted);margin-bottom:16px}
+  .info ul{list-style:none;margin-bottom:20px}
+  .info li{position:relative;padding-left:20px;margin-bottom:6px;font-size:.95rem}
+  .info li::before{content:'▸';position:absolute;left:0;color:var(--accent)}
+  .stack{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
+  .stack span{font-size:.75rem;border:1px solid var(--line);padding:3px 9px;border-radius:6px;color:var(--muted)}
+  .info .btns{margin-top:auto}
+  .info .btn{padding:10px 16px;font-size:.88rem}
+
+  /* SKILLS */
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+  .skill-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .skill-card h4{font-size:1.05rem;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .skill-card h4 em{font-style:normal;font-family:'Press Start 2P',monospace;font-size:.6rem;color:var(--accent)}
+  .bar{margin-bottom:12px}
+  .bar div{display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:5px}
+  .bar div span:last-child{color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:.75rem}
+  .track{height:6px;background:#1b2231;border-radius:4px;overflow:hidden}
+  .fill{height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:4px;width:0;transition:width 1.2s ease}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips span{font-size:.82rem;background:#1b2231;padding:6px 12px;border-radius:8px}
+
+  /* TIMELINE */
+  .timeline{margin-top:40px;border-left:2px solid var(--line);padding-left:28px;display:grid;gap:32px}
+  .tl{position:relative}
+  .tl::before{content:'';position:absolute;left:-36px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+  .tl .when{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--accent2)}
+  .tl h4{font-size:1.2rem;margin:4px 0}
+  .tl .where{color:var(--muted);font-size:.95rem;margin-bottom:10px}
+  .tl ul{list-style:none}
+  .tl li{color:var(--muted);padding-left:18px;position:relative;margin-bottom:4px}
+  .tl li::before{content:'—';position:absolute;left:0;color:var(--line)}
+
+  /* NOW */
+  .now{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+  .now div{background:var(--card);border:1px dashed #34405a;border-radius:var(--radius);padding:22px}
+  .now b{display:block;margin-bottom:6px}
+  .now p{color:var(--muted);font-size:.92rem}
+
+  /* CONTACT */
+  .contact{text-align:center}
+  .contact h2{font-size:clamp(2rem,5vw,3.2rem)}
+  .contact .sub{margin:0 auto 32px}
+  .contact .btns{justify-content:center}
+  .socials{display:flex;justify-content:center;gap:12px;margin-top:28px;flex-wrap:wrap}
+  .socials a{border:1px solid var(--line);padding:10px 18px;border-radius:10px;font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--muted);transition:all .2s}
+  .socials a:hover{color:var(--accent);border-color:var(--accent)}
+  footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:var(--muted);font-size:.82rem}
+
+  /* LIGHTBOX */
+  .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:100;padding:24px;cursor:zoom-out}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:100%;max-height:90vh;border-radius:10px}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:900px){
+    .hero .wrap{grid-template-columns:1fr}
+    .terminal{display:none}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .project{grid-template-columns:1fr}
+    .skills,.now{grid-template-columns:1fr}
+    .links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--bg2);padding:20px 24px;border-bottom:1px solid var(--line);gap:16px}
+    .links.open{display:flex}
+    .burger{display:block}
+    .vignette{background:linear-gradient(180deg,rgba(10,12,17,.7),rgba(10,12,17,.45))}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .grid-bg,.dot{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">Abdul Gani Shaikh</a>
+    <div class="links" id="navlinks">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="grid-bg"></div>
+  <canvas id="gameBg" aria-hidden="true"></canvas>
+  <div class="vignette"></div>
+  <div class="wrap">
+    <div>
+      <div class="badge"><span class="dot"></span>Open to Game Developer Internships · Mumbai / Remote</div>
+      <h1>Hi, I'm Abdul Gani.<br>I build <span>playable</span> games in Unity.</h1>
+      <p class="lead">Unity and C# gameplay programmer and B.Sc. Computer Science student. I've built and published four games on itch.io, covering 2D shooters, platformers, vehicle physics and a 3D driving game, with Windows and Android builds.</p>
+      <div class="btns">
+        <a href="#projects" class="btn btn-primary">▶ Play my games</a>
+        <a href="mailto:shaikhabdulgani260@gmail.com" class="btn btn-ghost">Get in touch</a>
+      </div>
+    </div>
+    <div class="terminal">
+      <div class="term-bar"><i></i><i></i><i></i></div>
+      <div class="term-body">
+        <span class="k">public class</span> <span class="t">AbdulGani</span> : <span class="t">GameDeveloper</span><br>
+        {<br>
+        &nbsp;&nbsp;<span class="k">string</span> engine = <span class="s">"Unity"</span>;<br>
+        &nbsp;&nbsp;<span class="k">string</span> language = <span class="s">"C#"</span>;<br>
+        &nbsp;&nbsp;<span class="k">int</span> gamesShipped = <span class="s">4</span>;<br>
+        &nbsp;&nbsp;<span class="k">string</span>[] focus = {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="s">"Gameplay"</span>, <span class="s">"Physics"</span>, <span class="s">"UI"</span><br>
+        &nbsp;&nbsp;};<br>
+        &nbsp;&nbsp;<span class="c">// currently leveling up: Unity 3D</span><br>
+        &nbsp;&nbsp;<span class="k">bool</span> lookingForInternship = <span class="s">true</span>;<br>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="stats reveal">
+    <div class="stat"><b>04</b><span>Games published on itch.io</span></div>
+    <div class="stat"><b>2D+3D</b><span>Shooter, platformer, vehicle sims</span></div>
+    <div class="stat"><b>PC/APK</b><span>Windows and Android builds</span></div>
+    <div class="stat"><b>C#</b><span>Gameplay scripting in Unity</span></div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="label">// Select level</div>
+    <h2>Projects</h2>
+    <p class="sub">All four games are built from scratch in Unity with C#. I wrote the gameplay, physics, UI and scene flow in every one. Click a screenshot to enlarge it.</p>
+
+    <div class="filters">
+      <button class="filter active" data-f="all">All</button>
+      <button class="filter" data-f="3d">3D</button>
+      <button class="filter" data-f="2d">2D</button>
+      <button class="filter" data-f="mobile">Android</button>
+      <button class="filter" data-f="vehicle">Vehicle</button>
+    </div>
+
+    <div class="projects">
+
+      <!-- Car Driving 3D -->
+      <article class="project reveal" data-cat="3d vehicle">
+        <div class="media">
+          <img class="cover" src="https://img.itch.zone/aW1nLzMxMDI4MzI2LmpwZw==/original/Z%2BCY7f.jpg" alt="Car Driving 3D cover" loading="lazy">
+          <div class="thumbs">
+            <img src="https://img.itch.zone/aW1hZ2UvNTE4MTAyOC8zMTAyODMxOS5qcGc=/347x500/VU4w8H.jpg" alt="Car Driving 3D screenshot" loading="lazy">
+            <img src="https://img.itch.zone/aW1hZ2UvNTE4MTAyOC8zMTAyODMxNi5qcGc=/347x500/wxmZMN.jpg" alt="Car Driving 3D screenshot" loading="lazy">
+          </div>
+        </div>
+        <div class="info">
+          <div class="meta"><span class="tag">3D</span><span class="tag">Vehicle Sim</span><span class="tag status">Released</span></div>
+          <h3>Car Driving 3D</h3>
+          <p>My first 3D game: a driving sim with full vehicle control, road navigation and a complete menu-to-gameplay flow.</p>
+          <ul>
+            <li>Player vehicle controller with Rigidbody physics and collision handling</li>
+            <li>Road navigation through a 3D environment</li>
+            <li>Gameplay UI, menus and in-game controls with full scene flow</li>
+            <li>In progress: tuning driving physics, stability and mobile touch controls</li>
+          </ul>
+          <div class="stack"><span>Unity 3D</span><span>C#</span><span>Rigidbody</span><span>Scene Management</span></div>
+          <div class="btns">
+            <a href="https://abdul-gani-shaikh.itch.io/car-driving-3d" target="_blank" rel="noopener" class="btn btn-primary">View on itch.io</a>
+            <a href="https://github.com/AbdulGani-01" target="_blank" rel="noopener" class="btn btn-ghost">Source</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Space Shooter -->
+      <article class="project reveal" data-cat="2d">
+        <div class="media">
+          <img class="cover" src="https://img.itch.zone/aW1nLzMwMDcyNDEwLmpwZWc=/original/EwHOyj.jpeg" alt="Space Shooter cover" loading="lazy">
+          <div class="thumbs">
+            <img src="https://img.itch.zone/aW1hZ2UvNTAyMjg4OS8zMDA3MjQxNi5qcGVn/347x500/azxr0F.jpeg" alt="Space Shooter screenshot" loading="lazy">
+            <img src="https://img.itch.zone/aW1hZ2UvNTAyMjg4OS8zMDA3MjQxNy5qcGVn/347x500/vyr0Qz.jpeg" alt="Space Shooter screenshot" loading="lazy">
+          </div>
+        </div>
+        <div class="info">
+          <div class="meta"><span class="tag">2D</span><span class="tag">Arcade Shooter</span><span class="tag">Windows</span><span class="tag status">Released</span></div>
+          <h3>Space Shooter</h3>
+          <p>A classic 2D arcade shooter. Dodge, shoot and survive waves of spawning enemies while chasing a high score.</p>
+          <ul>
+            <li>Player movement and projectile shooting system</li>
+            <li>Enemy spawning logic that keeps pressure on the player</li>
+            <li>Collision detection, scoring and game-over flow</li>
+            <li>HUD and gameplay UI</li>
+          </ul>
+          <div class="stack"><span>Unity 2D</span><span>C#</span><span>Physics2D</span><span>UI</span></div>
+          <div class="btns">
+            <a href="https://abdul-gani-shaikh.itch.io/space-shooter" target="_blank" rel="noopener" class="btn btn-primary">Download (Windows)</a>
+            <a href="https://github.com/AbdulGani-01" target="_blank" rel="noopener" class="btn btn-ghost">Source</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Parkour -->
+      <article class="project reveal" data-cat="2d">
+        <div class="media">
+          <img class="cover" src="https://img.itch.zone/aW1nLzMwMDUzMjk3LmpwZWc=/original/B2hobV.jpeg" alt="Parkour Game 2D cover" loading="lazy">
+          <div class="thumbs">
+            <img src="https://img.itch.zone/aW1hZ2UvNTAxOTYxMi8zMDA1MzI3OS5qcGVn/347x500/hRfKTN.jpeg" alt="Parkour Game screenshot" loading="lazy">
+            <img src="https://img.itch.zone/aW1hZ2UvNTAxOTYxMi8zMDA1MzI4MS5qcGVn/347x500/szjn7T.jpeg" alt="Parkour Game screenshot" loading="lazy">
+          </div>
+        </div>
+        <div class="info">
+          <div class="meta"><span class="tag">2D</span><span class="tag">Platformer</span><span class="tag">Windows</span><span class="tag status">Released</span></div>
+          <h3>Parkour Game 2D</h3>
+          <p>A fast 2D platformer built around movement: run, jump and clear obstacle courses without missing a step.</p>
+          <ul>
+            <li>Platformer character controller with responsive movement</li>
+            <li>Obstacle challenges and level layout</li>
+            <li>Sprite animation for the player character</li>
+            <li>Collision handling, scoring and start/restart UI</li>
+          </ul>
+          <div class="stack"><span>Unity 2D</span><span>C#</span><span>Animator</span><span>Physics2D</span></div>
+          <div class="btns">
+            <a href="https://abdul-gani-shaikh.itch.io/parkour-game" target="_blank" rel="noopener" class="btn btn-primary">Download (Windows)</a>
+            <a href="https://github.com/AbdulGani-01" target="_blank" rel="noopener" class="btn btn-ghost">Source</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Car Parking -->
+      <article class="project reveal" data-cat="2d mobile vehicle">
+        <div class="media">
+          <img class="cover" src="https://img.itch.zone/aW1nLzMwMTU0NjE5LmpwZWc=/original/t2d1C%2B.jpeg" alt="2D Car Parking Game cover" loading="lazy">
+          <div class="thumbs">
+            <img src="https://img.itch.zone/aW1hZ2UvNTAzNTkyMy8zMDE1NDU1OC5qcGVn/347x500/%2Bl3X4E.jpeg" alt="Car Parking screenshot" loading="lazy">
+            <img src="https://img.itch.zone/aW1hZ2UvNTAzNTkyMy8zMDE1NDU2MC5qcGVn/347x500/ok%2F%2F9j.jpeg" alt="Car Parking screenshot" loading="lazy">
+          </div>
+        </div>
+        <div class="info">
+          <div class="meta"><span class="tag">2D</span><span class="tag">Puzzle / Vehicle</span><span class="tag">Windows + Android</span><span class="tag wip">In Development</span></div>
+          <h3>2D Car Parking Game</h3>
+          <p>A top-down parking challenge where you steer the car into the spot without hitting the borders. Builds for PC and Android.</p>
+          <ul>
+            <li>2D vehicle movement and steering</li>
+            <li>Parking challenges with border collision checks</li>
+            <li>Level flow from one parking challenge to the next</li>
+            <li>Menu and restart UI, exported as an Android APK</li>
+          </ul>
+          <div class="stack"><span>Unity 2D</span><span>C#</span><span>Android Build</span><span>Level Flow</span></div>
+          <div class="btns">
+            <a href="https://abdul-gani-shaikh.itch.io/car-game" target="_blank" rel="noopener" class="btn btn-primary">Download (PC / APK)</a>
+            <a href="https://github.com/AbdulGani-01" target="_blank" rel="noopener" class="btn btn-ghost">Source</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="label">// Skill tree</div>
+    <h2>What I work with</h2>
+    <p class="sub">My core stack is Unity and C#. Everything below comes from games I've actually built and shipped.</p>
+
+    <div class="skills">
+      <div class="skill-card reveal">
+        <h4><em>LV.1</em> Engine &amp; Language</h4>
+        <div class="bar"><div><span>Unity (2D)</span><span>Main</span></div><div class="track"><div class="fill" data-w="85%"></div></div></div>
+        <div class="bar"><div><span>C#</span><span>Main</span></div><div class="track"><div class="fill" data-w="80%"></div></div></div>
+        <div class="bar"><div><span>Unity (3D)</span><span>Learning</span></div><div class="track"><div class="fill" data-w="50%"></div></div></div>
+        <div class="bar"><div><span>OOP</span><span>Solid</span></div><div class="track"><div class="fill" data-w="75%"></div></div></div>
+      </div>
+      <div class="skill-card reveal">
+        <h4><em>LV.2</em> Gameplay Systems</h4>
+        <div class="chips">
+          <span>Gameplay Programming</span><span>Rigidbody Physics</span><span>Collisions</span><span>Player Controllers</span><span>Vehicle Controls</span><span>Enemy Spawning</span><span>Scoring Systems</span><span>Game-over / Restart Flow</span><span>UI Implementation</span><span>Scene Management</span><span>Animation Basics</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h4><em>LV.3</em> Tools &amp; Other Languages</h4>
+        <div class="chips">
+          <span>Unity Editor</span><span>Visual Studio</span><span>Git / GitHub</span><span>itch.io Publishing</span><span>Android (APK) Builds</span><span>Windows Builds</span><span>Java</span><span>C++</span><span>Python</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="label">// Progress log</div>
+    <h2>Experience &amp; Education</h2>
+
+    <div class="timeline">
+      <div class="tl reveal">
+        <div class="when">JUL 2026 – SEP 2026</div>
+        <h4>Game Development Intern</h4>
+        <div class="where">Digital University · Mumbai</div>
+        <ul>
+          <li>Wrote C# gameplay scripts and interactive game mechanics in Unity</li>
+          <li>Worked with Unity 2D scenes, sprites, GameObjects, physics, collisions and UI</li>
+          <li>Designed and built small 2D games as internship projects</li>
+        </ul>
+      </div>
+      <div class="tl reveal">
+        <div class="when">PRESENT</div>
+        <h4>B.Sc. Computer Science (Pursuing)</h4>
+        <div class="where">Ismail Yusuf College · Mumbai</div>
+      </div>
+      <div class="tl reveal">
+        <div class="when">HSC</div>
+        <h4>Higher Secondary Certificate</h4>
+        <div class="where">Ismail Yusuf College · Mumbai</div>
+      </div>
+      <div class="tl reveal">
+        <div class="when">SSC</div>
+        <h4>Secondary School Certificate</h4>
+        <div class="where">Gumpha Road English Municipal School · Mumbai</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOW -->
+<section id="now">
+  <div class="wrap">
+    <div class="label">// Current quest</div>
+    <h2>What I'm working on now</h2>
+    <div class="now">
+      <div class="reveal"><b>Better driving physics</b><p>Making the vehicle handling in Car Driving 3D more stable and realistic.</p></div>
+      <div class="reveal"><b>Mobile controls</b><p>Adding touch controls so my driving games play well on Android.</p></div>
+      <div class="reveal"><b>Unity 3D</b><p>Moving deeper into 3D: cameras, lighting and larger environments.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="label">// Player 2 has entered</div>
+    <h2>Let's build something fun.</h2>
+    <p class="sub">I'm looking for a Game Developer Internship where I can work on gameplay features, learn from an experienced team and ship real games. Based in Mumbai, open to on-site or remote.</p>
+    <div class="btns">
+      <a href="mailto:shaikhabdulgani260@gmail.com" class="btn btn-primary">✉ shaikhabdulgani260@gmail.com</a>
+    </div>
+    <div class="socials">
+      <a href="https://linkedin.com/in/abdul-ganishaikh-8423a33b2/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/AbdulGani-01" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://abdul-gani-shaikh.itch.io" target="_blank" rel="noopener">itch.io</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Abdul Gani Shaikh · Built for players and recruiters · Mumbai, India</footer>
+
+<div class="lightbox" id="lightbox"><img id="lbimg" alt="Enlarged screenshot"></div>
+
+<script>
+  // Mobile nav
+  const burger=document.getElementById('burger'),links=document.getElementById('navlinks');
+  burger.addEventListener('click',()=>links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+
+  // Project filters
+  document.querySelectorAll('.filter').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const f=btn.dataset.f;
+      document.querySelectorAll('.project').forEach(p=>{
+        p.classList.toggle('hide',!(f==='all'||p.dataset.cat.split(' ').includes(f)));
+      });
+    });
+  });
+
+  // Lightbox
+  const lb=document.getElementById('lightbox'),lbimg=document.getElementById('lbimg');
+  document.querySelectorAll('.cover,.thumbs img').forEach(img=>{
+    img.addEventListener('click',()=>{lbimg.src=img.src.replace(/\/347x500\//,'/original/');lb.classList.add('open');});
+  });
+  lb.addEventListener('click',()=>lb.classList.remove('open'));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
+
+  // Scroll reveal + skill bars
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){
+        en.target.classList.add('in');
+        en.target.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w);
+        io.unobserve(en.target);
+      }
+    });
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // ===== HERO GAME BACKGROUND: auto-playing pixel space shooter =====
+  (function(){
+    const hero=document.getElementById('top'),cv=document.getElementById('gameBg'),ctx=cv.getContext('2d');
+    const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const COL={g:'#7CFF6B',b:'#46d9ff',p:'#c792ea',y:'#ffcc4d',r:'#ff5f57'};
+    const SHIP=['.....#.....','....###....','....###....','.#..###..#.','.#########.','###########','##.#####.##','#...###...#'];
+    const INV=['..#.....#..','...#...#...','..#######..','.##.###.##.','###########','#.#######.#','#.#.....#.#','...##.##...'];
+    const HEART=['.##.##.','#######','#######','.#####.','..###..','...#...'];
+    let W=0,H=0,sp=4,ep=3,stars=[],enemies=[],bullets=[],parts=[],pops=[];
+    let score=0,lastShot=0,last=0,raf=0,vis=true;
+    const ship={x:0,y:0};
+
+    function spr(s,x,y,px,col){
+      ctx.fillStyle=col;
+      for(let r=0;r<s.length;r++)for(let c=0;c<s[r].length;c++)
+        if(s[r][c]==='#')ctx.fillRect(Math.round(x+c*px),Math.round(y+r*px),px,px);
+    }
+    function spawn(e){
+      const cols=[COL.b,COL.p,COL.y];
+      e.base=40+Math.random()*(Math.max(W,120)-80);
+      e.y=-40-Math.random()*260;
+      e.vy=.3+Math.random()*.35;
+      e.ph=Math.random()*6.28;
+      e.amp=18+Math.random()*34;
+      e.col=cols[Math.floor(Math.random()*cols.length)];
+      e.cx=e.base;
+    }
+    function resize(){
+      const dpr=Math.min(window.devicePixelRatio||1,2);
+      W=hero.clientWidth;H=hero.clientHeight;
+      cv.width=W*dpr;cv.height=H*dpr;
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      ctx.imageSmoothingEnabled=false;
+      ep=W<600?2:3;sp=ep+1;
+      ship.y=H-110;
+      if(!ship.x)ship.x=W/2;
+      const n=Math.floor(W*H/9000);
+      stars=[];
+      for(let i=0;i<n;i++)stars.push({x:Math.random()*W,y:Math.random()*H,s:.2+Math.random()*1,z:Math.random()<.2?2:1});
+      const ec=W<600?4:7;
+      enemies=[];
+      for(let i=0;i<ec;i++){const e={};spawn(e);e.y=Math.random()*H*.5;enemies.push(e);}
+      if(reduce)draw(0);
+    }
+    function boom(x,y,col){
+      for(let i=0;i<16;i++){
+        const a=Math.random()*6.28,v=1+Math.random()*2.6;
+        parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,col:Math.random()<.3?COL.y:col});
+      }
+    }
+    function update(dt,t){
+      const level=1+Math.floor(score/1000);
+      stars.forEach(s=>{s.y+=s.s*dt*.6;if(s.y>H){s.y=0;s.x=Math.random()*W;}});
+      const ew=11*ep,eh=8*ep;
+      enemies.forEach(e=>{
+        e.y+=e.vy*dt*(1+level*.08);
+        e.cx=e.base+Math.sin(t/700+e.ph)*e.amp;
+        if(e.y>H-190)spawn(e);
+      });
+      // auto-pilot: chase the lowest enemy on screen
+      let target=null;
+      enemies.forEach(e=>{if(e.y>10&&e.y<ship.y-40&&(!target||e.y>target.y))target=e;});
+      const tx=target?target.cx:W/2+Math.sin(t/1500)*W*.3;
+      ship.x+=(tx-ship.x)*.06*dt;
+      if(target&&Math.abs(target.cx-ship.x)<14&&t-lastShot>380){
+        bullets.push({x:ship.x,y:ship.y});lastShot=t;
+      }
+      for(let i=bullets.length-1;i>=0;i--){
+        const b=bullets[i];b.y-=7*dt;
+        let hit=false;
+        for(const e of enemies){
+          if(b.x>e.cx-ew/2&&b.x<e.cx+ew/2&&b.y>e.y&&b.y<e.y+eh){
+            boom(e.cx,e.y+eh/2,e.col);
+            pops.push({x:e.cx,y:e.y,life:1});
+            score+=100;spawn(e);hit=true;break;
+          }
+        }
+        if(hit||b.y<-10)bullets.splice(i,1);
+      }
+      for(let i=parts.length-1;i>=0;i--){
+        const p=parts[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.04*dt;p.life-=.025*dt;
+        if(p.life<=0)parts.splice(i,1);
+      }
+      for(let i=pops.length-1;i>=0;i--){
+        const p=pops[i];p.y-=.6*dt;p.life-=.02*dt;
+        if(p.life<=0)pops.splice(i,1);
+      }
+    }
+    function draw(t){
+      ctx.clearRect(0,0,W,H);
+      stars.forEach(s=>{
+        ctx.fillStyle='rgba(230,234,242,'+(.25+s.s*.4)+')';
+        ctx.fillRect(Math.round(s.x),Math.round(s.y),s.z,s.z);
+      });
+      enemies.forEach(e=>spr(INV,e.cx-5.5*ep,e.y,ep,e.col));
+      ctx.fillStyle=COL.g;
+      bullets.forEach(b=>ctx.fillRect(Math.round(b.x)-1,Math.round(b.y),3,12));
+      // ship + engine flame
+      spr(SHIP,ship.x-5.5*sp,ship.y,sp,COL.g);
+      ctx.fillStyle=COL.y;
+      ctx.fillRect(Math.round(ship.x)-sp,ship.y+8*sp,sp*2,sp*(1+Math.random()*1.5));
+      parts.forEach(p=>{ctx.globalAlpha=Math.max(p.life,0);ctx.fillStyle=p.col;ctx.fillRect(Math.round(p.x),Math.round(p.y),3,3);});
+      ctx.globalAlpha=1;
+      ctx.font='10px "Press Start 2P", monospace';
+      pops.forEach(p=>{ctx.globalAlpha=Math.max(p.life,0);ctx.fillStyle=COL.y;ctx.fillText('+100',p.x-16,p.y);});
+      ctx.globalAlpha=1;
+      // HUD
+      const level=1+Math.floor(score/1000);
+      ctx.fillStyle=COL.g;
+      ctx.textAlign='left';
+      ctx.fillText('SCORE '+String(score).padStart(6,'0'),24,H-24);
+      ctx.fillStyle=COL.b;
+      ctx.textAlign='center';
+      ctx.fillText('LV '+String(level).padStart(2,'0'),W/2,H-24);
+      ctx.textAlign='left';
+      for(let i=0;i<3;i++)spr(HEART,W-24-(3-i)*30,H-34,3,COL.r);
+    }
+    function frame(t){
+      raf=0;
+      if(!vis||document.hidden)return;
+      const dt=Math.min((t-last)/16.67||1,3);last=t;
+      update(dt,t);draw(t);
+      raf=requestAnimationFrame(frame);
+    }
+    function kick(){
+      if(reduce||raf||!vis||document.hidden)return;
+      last=performance.now();
+      raf=requestAnimationFrame(frame);
+    }
+    window.addEventListener('resize',resize);
+    document.addEventListener('visibilitychange',kick);
+    new IntersectionObserver(es=>{vis=es[0].isIntersecting;kick();},{threshold:0}).observe(hero);
+    resize();
+    if(document.fonts&&document.fonts.load)document.fonts.load('10px "Press Start 2P"');
+    kick();
+  })();
+</script>
+</body>
+</html>
